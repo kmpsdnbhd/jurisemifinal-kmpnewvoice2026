@@ -257,15 +257,9 @@
                 </div>
 
                 <!-- Passwords Configuration -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-stage-950/90 p-3 rounded-xl border border-slate-800">
-                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Kata Laluan Juri</label>
-                        <input type="password" id="setting-judge-pass" class="w-full px-3 py-1.5 rounded-lg bg-stage-900 border border-slate-700 text-white text-xs font-mono focus:border-gold-500 focus:outline-none">
-                    </div>
-                    <div class="bg-stage-950/90 p-3 rounded-xl border border-slate-800">
-                        <label class="block text-[11px] font-semibold text-slate-400 mb-1">Kata Laluan Ketua Juri</label>
-                        <input type="password" id="setting-chief-pass" class="w-full px-3 py-1.5 rounded-lg bg-stage-900 border border-slate-700 text-white text-xs font-mono focus:border-gold-500 focus:outline-none">
-                    </div>
+                <div class="bg-stage-950/90 p-3.5 rounded-xl border border-slate-800">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Kata Laluan Dashboard Ketua Juri</label>
+                    <input type="password" id="setting-chief-pass" class="w-full px-3.5 py-2 rounded-lg bg-stage-900 border border-slate-700 text-white text-xs font-mono focus:border-gold-500 focus:outline-none">
                 </div>
             </div>
 
@@ -317,20 +311,20 @@
 
             <!-- 3 Main Navigation Tabs & Settings Button -->
             <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto justify-center xl:justify-end">
-                <button id="tab-guide-btn" onclick="switchTab('guide')"
-                    class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-gold-500 text-stage-950 shadow-lg shadow-gold-500/20">
-                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
-                    <span>Panduan Penjurian</span>
-                </button>
                 <button id="tab-judge-btn" onclick="switchTab('judge')"
-                    class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-stage-800 text-slate-300 hover:bg-stage-700 border border-slate-700">
-                    <i data-lucide="clipboard-check" class="w-4 h-4 text-gold-400"></i>
+                    class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-gold-500 text-stage-950 shadow-lg shadow-gold-500/20">
+                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
                     <span>Dashboard Juri</span>
                 </button>
                 <button id="tab-chief-btn" onclick="switchTab('chief')"
                     class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-stage-800 text-slate-300 hover:bg-stage-700 border border-slate-700">
                     <i data-lucide="trophy" class="w-4 h-4 text-gold-400"></i>
                     <span>Dashboard Ketua Juri</span>
+                </button>
+                <button id="tab-guide-btn" onclick="switchTab('guide')"
+                    class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-stage-800 text-slate-300 hover:bg-stage-700 border border-slate-700">
+                    <i data-lucide="book-open-check" class="w-4 h-4 text-gold-400"></i>
+                    <span>Panduan Penjurian</span>
                 </button>
                 <button onclick="openSettingsModal()" title="Tetapan Pangkalan Data"
                     class="px-3 py-2.5 rounded-xl bg-stage-800 hover:bg-stage-700 text-gold-300 border border-gold-500/40 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
@@ -345,633 +339,14 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
         <!-- =============================================================== -->
-        <!-- TAB 1: PANDUAN PENJURIAN (OPEN ACCESS REFERENCE)                -->
+        <!-- TAB 1: DASHBOARD JURI (DIRECT ACCESS - NO LOGIN REQUIRED)       -->
         <!-- =============================================================== -->
-        <section id="section-guide" class="space-y-6 no-print">
-
-            <!-- Official Hero Event Banner -->
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stage-900 via-stage-950 to-stage-900 gold-border-glow p-6 sm:p-8">
-                <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
-                <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-crimson-600/10 blur-3xl pointer-events-none"></div>
-
-                <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div class="space-y-2.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-extrabold uppercase tracking-wider">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                            <span>Rujukan Rasmi Panel Juri</span>
-                        </div>
-                        <h2 class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-wide text-white leading-tight">
-                            KMP NEW VOICE VOL. 1 — <span class="gold-text">PANDUAN PROFESIONAL PANEL JURI</span>
-                        </h2>
-                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-300 font-medium pt-1">
-                            <span class="inline-flex items-center gap-1.5 text-crimson-500 font-extrabold uppercase">
-                                <i data-lucide="mic-2" class="w-4 h-4"></i>
-                                SEPARUH AKHIR
-                            </span>
-                            <span class="text-slate-600">•</span>
-                            <span class="inline-flex items-center gap-1.5">
-                                <i data-lucide="calendar" class="w-4 h-4 text-gold-400"></i>
-                                09 JANUARI 2027
-                            </span>
-                            <span class="text-slate-600">•</span>
-                            <span class="inline-flex items-center gap-1.5">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i>
-                                Humah Nibong, Samarahan
-                            </span>
-                            <span class="text-slate-600">•</span>
-                            <span class="inline-flex items-center gap-1.5">
-                                <i data-lucide="clock" class="w-4 h-4 text-gold-400"></i>
-                                Masa: 7:30 malam
-                            </span>
-                        </div>
-                        <p class="text-sm sm:text-base italic font-semibold text-gold-300 pt-1">
-                            “We Don’t Just Judge Voices. We Discover New Stars.”
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 flex-shrink-0">
-                        <button onclick="switchTab('judge')" class="btn-gold px-6 py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
-                            <span>Mula Menjuri Sekarang</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                        <div class="flex gap-2">
-                            <button onclick="toggleAllGuideSections(true)" class="flex-1 px-3 py-2 rounded-xl bg-stage-800 hover:bg-stage-700 text-slate-300 text-xs font-semibold border border-slate-700 transition">
-                                Buka Semua
-                            </button>
-                            <button onclick="toggleAllGuideSections(false)" class="flex-1 px-3 py-2 rounded-xl bg-stage-800 hover:bg-stage-700 text-slate-300 text-xs font-semibold border border-slate-700 transition">
-                                Tutup Semua
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick-Jump Section Pills -->
-                <div class="mt-6 pt-5 border-t border-slate-800/90">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Navigasi Pantas Bahagian Panduan:</p>
-                    <div class="flex flex-wrap gap-1.5" id="guide-quick-pills">
-                        <a href="#sec-g1" onclick="openGuideSection('g1')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">1. Tujuan & Skop</a>
-                        <a href="#sec-g2" onclick="openGuideSection('g2')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">2. Sistem Pemarkahan</a>
-                        <a href="#sec-g3" onclick="openGuideSection('g3')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">3. Enam Kriteria (A1–B2)</a>
-                        <a href="#sec-g4" onclick="openGuideSection('g4')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">4. Ringkasan Borang</a>
-                        <a href="#sec-g5" onclick="openGuideSection('g5')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">5. Skala Markah</a>
-                        <a href="#sec-g6" onclick="openGuideSection('g6')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">6. Prinsip Keadilan</a>
-                        <a href="#sec-g7" onclick="openGuideSection('g7')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">7. Etika Juri</a>
-                        <a href="#sec-g8" onclick="openGuideSection('g8')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">8. Pemilihan Top 8</a>
-                        <a href="#sec-g9" onclick="openGuideSection('g9')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">9. Pemecah Seri</a>
-                        <a href="#sec-g10" onclick="openGuideSection('g10')" class="px-2.5 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 hover:text-stage-950 text-xs font-bold text-gold-300 border border-gold-500/40 transition">10. Senarai Semak Hari Pertandingan</a>
-                        <a href="#sec-g11" onclick="openGuideSection('g11')" class="px-2.5 py-1.5 rounded-lg bg-stage-800/90 hover:bg-gold-500 hover:text-stage-950 text-xs font-semibold text-slate-200 border border-slate-700 transition">11–12. Pengesahan & Penutup</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Accordion Sections 1 to 12 -->
-            <div class="space-y-4">
-
-                <!-- 1. TUJUAN DAN SKOP PANDUAN -->
-                <div id="sec-g1" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                    <button type="button" onclick="toggleGuideCard('g1')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                        <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">1</span>
-                            <h3 class="font-display text-lg font-bold uppercase tracking-wide text-white">Tujuan dan Skop Panduan</h3>
-                        </div>
-                        <i id="icon-g1" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                    </button>
-                    <div id="body-g1" class="px-5 pb-5 pt-1 text-sm text-slate-300 space-y-3 leading-relaxed border-t border-slate-800/60">
-                        <p>Panduan ini menjadi rujukan bersama panel juri <strong>KMP NEW VOICE Vol. 1</strong> untuk mentafsir kriteria penilaian secara konsisten, profesional dan adil semasa separuh akhir. Dokumen ini menghuraikan enam kriteria dalam borang penjurian, skala pemberian markah, etika juri dan prosedur pemilihan lapan peserta ke peringkat akhir.</p>
-                        <div class="p-4 rounded-xl bg-stage-950 border-l-4 border-gold-400 text-slate-200">
-                            <p class="font-semibold text-gold-300 mb-1">Fokus Utama Bakat Rakaman KMP:</p>
-                            <p>Matlamat pertandingan ialah mengenal pasti bakat baharu yang mempunyai <strong>identiti vokal, asas nyanyian yang baik dan potensi untuk dibimbing sebagai artis rakaman KMP</strong>. Penilaian hendaklah berdasarkan persembahan pada hari pertandingan, <strong>bukan populariti, hubungan peribadi atau pencapaian lampau</strong> yang tidak berkaitan.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. SISTEM PEMARKAHAN MENGIKUT PERINGKAT -->
-                <div id="sec-g2" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                    <button type="button" onclick="toggleGuideCard('g2')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                        <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">2</span>
-                            <h3 class="font-display text-lg font-bold uppercase tracking-wide text-white">Sistem Pemarkahan Mengikut Peringkat</h3>
-                        </div>
-                        <i id="icon-g2" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                    </button>
-                    <div id="body-g2" class="px-5 pb-5 pt-3 text-sm text-slate-300 space-y-4 border-t border-slate-800/60">
-                        <div class="overflow-x-auto rounded-xl border border-slate-800">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-stage-950 text-xs uppercase tracking-wider text-gold-400 border-b border-slate-800">
-                                        <th class="py-3 px-4">Peringkat</th>
-                                        <th class="py-3 px-4 text-center">Vokal</th>
-                                        <th class="py-3 px-4 text-center">Persembahan</th>
-                                        <th class="py-3 px-4 text-center">Jumlah</th>
-                                        <th class="py-3 px-4">Fokus Penilaian</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-800">
-                                    <tr class="bg-gold-500/10">
-                                        <td class="py-3 px-4 font-extrabold text-gold-300">Separuh Akhir (Aktif)</td>
-                                        <td class="py-3 px-4 text-center font-bold text-white">80 (80%)</td>
-                                        <td class="py-3 px-4 text-center font-bold text-white">20 (20%)</td>
-                                        <td class="py-3 px-4 text-center font-extrabold text-gold-400">100</td>
-                                        <td class="py-3 px-4 text-slate-200">Kualiti, identiti dan potensi vokal.</td>
-                                    </tr>
-                                    <tr class="bg-stage-950/60">
-                                        <td class="py-3 px-4 font-bold text-slate-300">Peringkat Akhir</td>
-                                        <td class="py-3 px-4 text-center font-semibold text-slate-300">60 (60%)</td>
-                                        <td class="py-3 px-4 text-center font-semibold text-slate-300">40 (40%)</td>
-                                        <td class="py-3 px-4 text-center font-bold text-slate-300">100</td>
-                                        <td class="py-3 px-4 text-slate-400">Penilaian lebih menyeluruh sebagai bakal artis dan penghibur.</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="p-4 rounded-xl bg-crimson-600/15 border border-crimson-600/40 text-slate-200 flex items-start gap-3">
-                            <i data-lucide="alert-circle" class="w-5 h-5 text-crimson-500 flex-shrink-0 mt-0.5"></i>
-                            <p><strong class="text-crimson-500 uppercase">PENTING:</strong> Panduan terperinci dan borang dalam dokumen ini adalah untuk <strong>SEPARUH AKHIR</strong>. Peringkat akhir menggunakan pemberatan 60% vokal dan 40% persembahan; pecahan kriteria akhir hendaklah dimuktamadkan melalui borang berasingan sebelum pertandingan akhir.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. HURAIAN ENAM KRITERIA PENILAIAN SEPARUH AKHIR -->
-                <div id="sec-g3" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                    <button type="button" onclick="toggleGuideCard('g3')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                        <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">3</span>
-                            <div>
-                                <h3 class="font-display text-lg font-bold uppercase tracking-wide text-white">Huraian Enam Kriteria Penilaian Separuh Akhir</h3>
-                                <p class="text-xs text-slate-400">Jumlah 100 Markah: Bahagian A — Vokal (80 Markah) | Bahagian B — Persembahan (20 Markah)</p>
-                            </div>
-                        </div>
-                        <i id="icon-g3" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                    </button>
-                    <div id="body-g3" class="px-5 pb-6 pt-4 text-sm text-slate-300 space-y-5 border-t border-slate-800/60">
-                        
-                        <!-- BAHAGIAN A HEADER -->
-                        <div class="px-4 py-2.5 rounded-xl bg-gold-500/15 border-l-4 border-gold-400 flex items-center justify-between">
-                            <span class="font-display font-bold uppercase tracking-wide text-gold-300">Bahagian A — Vokal</span>
-                            <span class="font-display font-bold text-gold-400">80 Markah (80%)</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                            <!-- A1 -->
-                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 mb-2">
-                                        <span class="font-display font-bold text-base text-white">A1. KEUNIKAN TONE VOKAL</span>
-                                        <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-300 font-display font-bold text-xs border border-gold-500/30">30 MARKAH</span>
-                                    </div>
-                                    <p class="text-xs text-slate-300 mb-2">Tone vokal ialah warna, karakter dan identiti bunyi semula jadi suara. Juri menilai sama ada suara peserta mempunyai ciri tersendiri, sedap didengar dan berpotensi menjadi identiti seorang penyanyi.</p>
-                                    <ul class="text-xs text-slate-400 space-y-1 list-disc pl-4">
-                                        <li><strong>Keunikan warna suara:</strong> mempunyai karakter yang dapat dibezakan daripada peserta lain.</li>
-                                        <li><strong>Kualiti tone:</strong> bunyi seimbang, tidak dipaksa dan sesuai dengan kemampuan semula jadi.</li>
-                                        <li><strong>Identiti vokal:</strong> karakter bunyi konsisten dan mudah dikenali.</li>
-                                        <li><strong>Resonans dan karakter:</strong> suara mempunyai kejelasan, isi dan pancaran bunyi yang sesuai.</li>
-                                    </ul>
-                                </div>
-                                <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-200">
-                                    <strong class="text-gold-400">Panduan kepada juri:</strong> Keunikan bukan bermaksud suara mesti kuat, tinggi atau luar biasa. Suara lembut, tebal, serak semula jadi atau mempunyai warna etnik juga boleh menjadi unik. Jangan menilai berdasarkan persamaan suara dengan artis terkenal.
-                                </div>
-                            </div>
-
-                            <!-- A2 -->
-                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 mb-2">
-                                        <span class="font-display font-bold text-base text-white">A2. PITCHING</span>
-                                        <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-300 font-display font-bold text-xs border border-gold-500/30">20 MARKAH</span>
-                                    </div>
-                                    <p class="text-xs text-slate-300 mb-2">Pitching ialah ketepatan peserta menghasilkan nota mengikut melodi dan nada lagu. Juri menilai sama ada peserta menyanyi pada nota yang betul dan mengekalkannya dengan stabil.</p>
-                                    <ul class="text-xs text-slate-400 space-y-1 list-disc pl-4">
-                                        <li>Ketepatan nota tinggi, sederhana dan rendah.</li>
-                                        <li>Kestabilan nota panjang serta nota yang ditahan.</li>
-                                        <li>Ketepatan memasuki nota selepas jeda muzik atau perubahan melodi.</li>
-                                        <li>Kawalan ketika bergerak antara nota dan menyampaikan bahagian kemuncak.</li>
-                                        <li>Kekerapan kesilapan <em>flat</em> (terlalu rendah) atau <em>sharp</em> (terlalu tinggi).</li>
-                                    </ul>
-                                </div>
-                                <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-200">
-                                    <strong class="text-gold-400">Panduan kepada juri:</strong> Nota tinggi bukan bukti pitching yang baik jika tidak tepat. Nilai ketepatan keseluruhan, bukan satu nota yang menonjol sahaja.
-                                </div>
-                            </div>
-
-                            <!-- A3 -->
-                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 mb-2">
-                                        <span class="font-display font-bold text-base text-white">A3. KAWALAN / KETEPATAN TEMPO</span>
-                                        <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-300 font-display font-bold text-xs border border-gold-500/30">15 MARKAH</span>
-                                    </div>
-                                    <p class="text-xs text-slate-300 mb-2">Tempo ialah kelajuan atau denyutan muzik. Kriteria ini menilai kebolehan peserta mengekalkan rentak dan menyelaraskan frasa nyanyian dengan iringan.</p>
-                                    <ul class="text-xs text-slate-400 space-y-1 list-disc pl-4">
-                                        <li>Masuk pada bahagian lagu dengan tepat.</li>
-                                        <li>Tidak kerap mendahului atau tertinggal daripada iringan.</li>
-                                        <li>Mengekalkan rentak yang konsisten sepanjang lagu.</li>
-                                        <li>Mengawal panjang-pendek frasa dan nota mengikut aliran muzik.</li>
-                                        <li>Mengurus pernafasan tanpa menjejaskan kesinambungan frasa.</li>
-                                    </ul>
-                                </div>
-                                <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-200">
-                                    <strong class="text-gold-400">Panduan kepada juri:</strong> Nilai mengikut tempo lagu atau susunan muzik yang digunakan. Lagu perlahan dan rancak masing-masing mempunyai cabaran tersendiri.
-                                </div>
-                            </div>
-
-                            <!-- A4 -->
-                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 mb-2">
-                                        <span class="font-display font-bold text-base text-white">A4. KEJELASAN SEBUTAN</span>
-                                        <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-300 font-display font-bold text-xs border border-gold-500/30">15 MARKAH</span>
-                                    </div>
-                                    <p class="text-xs text-slate-300 mb-2">Kejelasan sebutan ialah kebolehan menyampaikan lirik dengan jelas, tepat dan mudah didengar. Bagi lagu <strong>Iban atau Bidayuh</strong>, sebutan dan ciri bahasa lagu perlu dihormati sebagai sebahagian daripada identiti karya.</p>
-                                    <ul class="text-xs text-slate-400 space-y-1 list-disc pl-4">
-                                        <li>Perkataan dan suku kata dapat didengar dengan jelas.</li>
-                                        <li>Sebutan tidak ditelan atau dikaburkan sehingga sukar difahami.</li>
-                                        <li>Lirik disampaikan dengan tepat dan tidak diubah sehingga menjejaskan maksud.</li>
-                                        <li>Bunyi vokal dan konsonan dikawal, termasuk pada nota tinggi atau panjang.</li>
-                                        <li>Sebutan sesuai dengan bahasa, dialek dan gaya lagu.</li>
-                                    </ul>
-                                </div>
-                                <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-200">
-                                    <strong class="text-gold-400">Panduan kepada juri:</strong> Jangan menghukum variasi dialek yang sah. Jika juri tidak fasih dalam bahasa lagu, nilai kejelasan bunyi dan ketekalan lirik; dapatkan pandangan yang berkelayakan jika timbul isu bahasa khusus.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- BAHAGIAN B HEADER -->
-                        <div class="px-4 py-2.5 rounded-xl bg-crimson-600/15 border-l-4 border-crimson-500 flex items-center justify-between mt-4">
-                            <span class="font-display font-bold uppercase tracking-wide text-crimson-500">Bahagian B — Persembahan</span>
-                            <span class="font-display font-bold text-crimson-500">20 Markah (20%)</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                            <!-- B1 -->
-                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 mb-2">
-                                        <span class="font-display font-bold text-base text-white">B1. GAYA PERSEMBAHAN</span>
-                                        <span class="px-2.5 py-1 rounded-lg bg-crimson-600/20 text-crimson-500 font-display font-bold text-xs border border-crimson-600/30">10 MARKAH</span>
-                                    </div>
-                                    <p class="text-xs text-slate-300 mb-2">Gaya persembahan ialah cara peserta menyampaikan lagu melalui penghayatan, ekspresi, gerak tubuh dan komunikasi pentas.</p>
-                                    <ul class="text-xs text-slate-400 space-y-1 list-disc pl-4">
-                                        <li>Ekspresi wajah dan emosi bersesuaian dengan maksud lagu.</li>
-                                        <li>Penghayatan dan penyampaian cerita lagu.</li>
-                                        <li>Bahasa tubuh dan pergerakan natural serta sesuai dengan genre.</li>
-                                        <li>Hubungan dengan penonton dan penggunaan ruang pentas.</li>
-                                        <li>Keaslian gaya tanpa gerakan yang dibuat-buat atau mengganggu nyanyian.</li>
-                                    </ul>
-                                </div>
-                                <div class="p-3 rounded-xl bg-crimson-600/10 border border-crimson-600/30 text-xs text-slate-200">
-                                    <strong class="text-crimson-500">Panduan kepada juri:</strong> Banyak bergerak atau menari tidak semestinya lebih baik. Penyampaian yang tenang, fokus dan menyentuh emosi juga boleh mendapat markah tinggi.
-                                </div>
-                            </div>
-
-                            <!-- B2 -->
-                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 mb-2">
-                                        <span class="font-display font-bold text-base text-white">B2. PENAMPILAN DIRI / KEYAKINAN DIRI</span>
-                                        <span class="px-2.5 py-1 rounded-lg bg-crimson-600/20 text-crimson-500 font-display font-bold text-xs border border-crimson-600/30">10 MARKAH</span>
-                                    </div>
-                                    <p class="text-xs text-slate-300 mb-2">Kriteria ini menilai cara peserta membawa diri di pentas, tahap keyakinan, kesediaan dan keupayaan mengawal diri ketika membuat persembahan.</p>
-                                    <ul class="text-xs text-slate-400 space-y-1 list-disc pl-4">
-                                        <li>Masuk ke pentas dan memulakan persembahan dengan bersedia.</li>
-                                        <li>Postur, bahasa tubuh dan kawalan diri yang sesuai.</li>
-                                        <li>Keyakinan ketika berhadapan dengan penonton dan juri.</li>
-                                        <li>Kebolehan meneruskan persembahan selepas kesilapan kecil.</li>
-                                        <li>Penampilan kemas dan sesuai dengan konteks persembahan.</li>
-                                    </ul>
-                                </div>
-                                <div class="p-3 rounded-xl bg-crimson-600/10 border border-crimson-600/30 text-xs text-slate-200">
-                                    <strong class="text-crimson-500">Panduan kepada juri:</strong> Ini bukan pertandingan kecantikan, fesyen atau kemampuan kewangan. Jangan memberi kelebihan berdasarkan rupa paras, bentuk badan, jenama pakaian atau harga kostum. Nilai kekemasan, kesesuaian dan keyakinan.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4 & 5: RINGKASAN BORANG & PANDUAN PEMBERIAN MARKAH (2 Columns on Desktop) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <!-- Section 4 -->
-                    <div id="sec-g4" class="lg:col-span-5 bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                        <button type="button" onclick="toggleGuideCard('g4')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">4</span>
-                                <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white">Ringkasan Borang Separuh Akhir</h3>
-                            </div>
-                            <i id="icon-g4" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                        </button>
-                        <div id="body-g4" class="px-5 pb-5 pt-3 text-xs sm:text-sm border-t border-slate-800/60">
-                            <div class="overflow-x-auto rounded-xl border border-slate-800">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="bg-stage-950 text-[11px] uppercase tracking-wider text-slate-300 border-b border-slate-800">
-                                            <th class="py-2.5 px-3">Bahagian</th>
-                                            <th class="py-2.5 px-3">Kriteria</th>
-                                            <th class="py-2.5 px-3 text-right">Markah</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-800">
-                                        <tr>
-                                            <td rowspan="4" class="py-2.5 px-3 font-bold text-gold-400 align-top bg-gold-500/5">A — Vokal<br><span class="text-xs font-normal text-slate-400">(80%)</span></td>
-                                            <td class="py-2 px-3 text-slate-200">Keunikan Tone Vokal</td>
-                                            <td class="py-2 px-3 text-right font-bold text-white">30</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 text-slate-200">Pitching</td>
-                                            <td class="py-2 px-3 text-right font-bold text-white">20</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 text-slate-200">Kawalan / Ketepatan Tempo</td>
-                                            <td class="py-2 px-3 text-right font-bold text-white">15</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 text-slate-200">Kejelasan Sebutan</td>
-                                            <td class="py-2 px-3 text-right font-bold text-white">15</td>
-                                        </tr>
-                                        <tr>
-                                            <td rowspan="2" class="py-2.5 px-3 font-bold text-crimson-500 align-top bg-crimson-600/5">B — Persembahan<br><span class="text-xs font-normal text-slate-400">(20%)</span></td>
-                                            <td class="py-2 px-3 text-slate-200">Gaya Persembahan</td>
-                                            <td class="py-2 px-3 text-right font-bold text-white">10</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 text-slate-200">Penampilan Diri / Keyakinan Diri</td>
-                                            <td class="py-2 px-3 text-right font-bold text-white">10</td>
-                                        </tr>
-                                        <tr class="bg-stage-950 font-extrabold">
-                                            <td colspan="2" class="py-2.5 px-3 text-right text-gold-300 uppercase">Jumlah Markah Penuh</td>
-                                            <td class="py-2.5 px-3 text-right text-gold-400 text-base">100</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Section 5 -->
-                    <div id="sec-g5" class="lg:col-span-7 bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                        <button type="button" onclick="toggleGuideCard('g5')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">5</span>
-                                <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white">Panduan Pemberian Markah (Skala Penilaian)</h3>
-                            </div>
-                            <i id="icon-g5" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                        </button>
-                        <div id="body-g5" class="px-5 pb-5 pt-3 text-xs sm:text-sm space-y-3 border-t border-slate-800/60">
-                            <p class="text-slate-300">Juri memberikan markah berdasarkan bukti yang didengar atau dilihat. Skala berikut ialah panduan umum untuk menyelaraskan tahap penilaian, bukan formula automatik:</p>
-                            <div class="overflow-x-auto rounded-xl border border-slate-800">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="bg-stage-950 text-[11px] uppercase tracking-wider text-gold-400 border-b border-slate-800">
-                                            <th class="py-2 px-3">Tahap</th>
-                                            <th class="py-2 px-3 text-center">Julat (%)</th>
-                                            <th class="py-2 px-3 text-center">Contoh A1 (30m)</th>
-                                            <th class="py-2 px-3">Tafsiran</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-800 text-xs">
-                                        <tr class="bg-emerald-500/5">
-                                            <td class="py-2 px-3 font-bold text-emerald-300">Cemerlang</td>
-                                            <td class="py-2 px-3 text-center font-bold text-white">90–100%</td>
-                                            <td class="py-2 px-3 text-center font-bold text-gold-300">27–30</td>
-                                            <td class="py-2 px-3 text-slate-300">Sangat kuat; hampir tiada kelemahan ketara.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 font-bold text-gold-300">Sangat baik</td>
-                                            <td class="py-2 px-3 text-center font-bold text-white">80–89%</td>
-                                            <td class="py-2 px-3 text-center font-bold text-gold-300">24–26</td>
-                                            <td class="py-2 px-3 text-slate-300">Kualiti tinggi; hanya kelemahan kecil.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 font-bold text-sky-300">Baik</td>
-                                            <td class="py-2 px-3 text-center font-bold text-white">70–79%</td>
-                                            <td class="py-2 px-3 text-center font-bold text-gold-300">21–23</td>
-                                            <td class="py-2 px-3 text-slate-300">Memenuhi kriteria dengan baik; masih ada ruang penambahbaikan.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 font-bold text-amber-300">Sederhana</td>
-                                            <td class="py-2 px-3 text-center font-bold text-white">60–69%</td>
-                                            <td class="py-2 px-3 text-center font-bold text-gold-300">18–20</td>
-                                            <td class="py-2 px-3 text-slate-300">Asas kriteria wujud tetapi beberapa kelemahan jelas.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 font-bold text-orange-400">Lemah</td>
-                                            <td class="py-2 px-3 text-center font-bold text-white">50–59%</td>
-                                            <td class="py-2 px-3 text-center font-bold text-gold-300">15–17</td>
-                                            <td class="py-2 px-3 text-slate-300">Kelemahan ketara dan pencapaian tidak konsisten.</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="py-2 px-3 font-bold text-crimson-500">Sangat lemah</td>
-                                            <td class="py-2 px-3 text-center font-bold text-white">Bawah 50%</td>
-                                            <td class="py-2 px-3 text-center font-bold text-gold-300">0–14</td>
-                                            <td class="py-2 px-3 text-slate-300">Sebahagian besar aspek kriteria belum dicapai.</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6 & 7: PRINSIP KEADILAN & ETIKA PANEL JURI -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- Section 6 -->
-                    <div id="sec-g6" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                        <button type="button" onclick="toggleGuideCard('g6')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">6</span>
-                                <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white">Prinsip Keadilan & Elak Pertindihan</h3>
-                            </div>
-                            <i id="icon-g6" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                        </button>
-                        <div id="body-g6" class="px-5 pb-5 pt-3 text-xs sm:text-sm text-slate-300 border-t border-slate-800/60">
-                            <ul class="space-y-2.5">
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">•</span><span>Nilai setiap kriteria secara berasingan. Kesilapan <em>pitching</em> tidak secara automatik menurunkan markah <em>tone</em> vokal, tempo dan sebutan kecuali ia benar-benar menjejaskan aspek tersebut.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">•</span><span>Jangan menghukum kelemahan yang sama berulang kali tanpa sebab. Contohnya, kegugupan dinilai di bawah keyakinan; kesannya terhadap <em>pitching</em> hanya ditolak jika nota benar-benar tersasar.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">•</span><span>Bezakan kekuatan suara dengan kekuatan teknik. Suara menarik tidak semestinya mempunyai <em>pitching</em> tepat.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">•</span><span>Nilai keseluruhan lagu dari mula hingga tamat, bukan satu kesilapan kecil atau satu nota tinggi sahaja.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">•</span><span>Gunakan standard yang sama kepada semua peserta tanpa mengira susunan persembahan atau latar belakang.</span></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Section 7 -->
-                    <div id="sec-g7" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                        <button type="button" onclick="toggleGuideCard('g7')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">7</span>
-                                <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white">Etika dan Tanggungjawab Panel Juri</h3>
-                            </div>
-                            <i id="icon-g7" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                        </button>
-                        <div id="body-g7" class="px-5 pb-5 pt-3 text-xs sm:text-sm text-slate-300 border-t border-slate-800/60">
-                            <ul class="space-y-2">
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">1.</span><span>Bersikap bebas dan berkecuali. Maklumkan kepada urus setia jika mempunyai hubungan keluarga, kewangan, profesional atau kepentingan peribadi yang boleh menjejaskan kebebasan penilaian.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">2.</span><span>Menjaga kerahsiaan markah, perbincangan panel dan keputusan sementara sehingga pengumuman rasmi.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">3.</span><span>Tidak menerima tekanan atau campur tangan daripada peserta, keluarga, penonton, penaja atau pihak lain.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">4.</span><span>Tidak membuat komen yang menghina, memperlekeh atau memalukan peserta. Maklum balas hendaklah profesional dan membina.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">5.</span><span>Tidak membandingkan peserta dengan artis terkenal atau menilai berdasarkan populariti, jumlah pengikut, rupa paras atau kemampuan kewangan.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">6.</span><span>Tidak menyelaraskan markah dengan juri lain sebelum markah individu dimuktamadkan, kecuali prosedur rasmi yang dipimpin ketua juri.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">7.</span><span>Mengisi borang dengan jelas, lengkap dan menyemak jumlah sebelum menyerahkannya kepada urus setia.</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-gold-400 font-bold">8.</span><span>Mematuhi peraturan pertandingan, termasuk syarat lagu dan tempoh persembahan yang telah dimaklumkan.</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 8 & 9: PROSEDUR PEMILIHAN TOP 8 & KAEDAH PEMECAH SERI -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <!-- Section 8 -->
-                    <div id="sec-g8" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                        <button type="button" onclick="toggleGuideCard('g8')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">8</span>
-                                <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white">Prosedur Pemilihan Top 8 ke Akhir</h3>
-                            </div>
-                            <i id="icon-g8" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                        </button>
-                        <div id="body-g8" class="px-5 pb-5 pt-3 text-xs sm:text-sm text-slate-300 border-t border-slate-800/60">
-                            <ol class="space-y-2 list-decimal pl-4">
-                                <li><strong>Lapan (8) peserta</strong> dengan jumlah markah gabungan tertinggi dalam separuh akhir dipilih sebagai finalist KMP NEW VOICE Vol. 1, tertakluk kepada pengesahan urus setia dan panel juri.</li>
-                                <li>Setiap juri menilai peserta secara individu menggunakan borang rasmi yang sama, berdasarkan <strong>80% vokal dan 20% persembahan</strong>.</li>
-                                <li>Setiap juri menyemak jumlah markah sebelum menyerahkan borang. Pembetulan hendaklah jelas dan disahkan oleh juri berkenaan.</li>
-                                <li>Urus setia menyemak kelengkapan borang, pengiraan dan ruang yang tertinggal.</li>
-                                <li>Markah semua juri digabungkan dengan setiap juri mempunyai pemberat yang sama.</li>
-                                <li>Peserta disusun mengikut jumlah markah gabungan daripada tertinggi kepada terendah.</li>
-                                <li>Lapan peserta teratas dikenal pasti sebagai <strong>Top 8</strong>. Ketua juri dan urus setia menyemak keputusan sebelum pengumuman.</li>
-                                <li>Keputusan, pengiraan dan sebarang pengesahan direkodkan untuk rujukan urus setia.</li>
-                            </ol>
-                        </div>
-                    </div>
-
-                    <!-- Section 9 -->
-                    <div id="sec-g9" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden scroll-mt-24">
-                        <button type="button" onclick="toggleGuideCard('g9')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/40 transition">
-                            <div class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-xl bg-gold-500/20 text-gold-400 border border-gold-500/30 font-display font-bold text-sm flex items-center justify-center">9</span>
-                                <h3 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-white">Kaedah Pemecah Seri (Tie-Breaker)</h3>
-                            </div>
-                            <i id="icon-g9" data-lucide="chevron-down" class="w-5 h-5 text-gold-400 transition-transform duration-200 rotate-180"></i>
-                        </button>
-                        <div id="body-g9" class="px-5 pb-5 pt-3 text-xs sm:text-sm text-slate-300 space-y-3 border-t border-slate-800/60">
-                            <p>Jika terdapat seri pada kedudukan kelapan Top 8, sistem dan panel juri menggunakan turutan automatik berikut:</p>
-                            <div class="space-y-2">
-                                <div class="p-2.5 rounded-xl bg-stage-950 border border-slate-800 flex items-center gap-3">
-                                    <span class="w-6 h-6 rounded-lg bg-gold-500 text-stage-950 font-display font-extrabold text-xs flex items-center justify-center flex-shrink-0">1</span>
-                                    <span>Markah gabungan <strong>Bahagian A — Vokal (80 markah)</strong> yang lebih tinggi.</span>
-                                </div>
-                                <div class="p-2.5 rounded-xl bg-stage-950 border border-slate-800 flex items-center gap-3">
-                                    <span class="w-6 h-6 rounded-lg bg-gold-500/80 text-stage-950 font-display font-extrabold text-xs flex items-center justify-center flex-shrink-0">2</span>
-                                    <span>Jika masih seri, markah <strong>Keunikan Tone Vokal (30 markah)</strong> yang lebih tinggi.</span>
-                                </div>
-                                <div class="p-2.5 rounded-xl bg-stage-950 border border-slate-800 flex items-center gap-3">
-                                    <span class="w-6 h-6 rounded-lg bg-gold-500/60 text-stage-950 font-display font-extrabold text-xs flex items-center justify-center flex-shrink-0">3</span>
-                                    <span>Jika masih seri, markah <strong>Pitching (20 markah)</strong> yang lebih tinggi.</span>
-                                </div>
-                                <div class="p-2.5 rounded-xl bg-stage-950 border border-slate-800 flex items-center gap-3">
-                                    <span class="w-6 h-6 rounded-lg bg-slate-700 text-white font-display font-extrabold text-xs flex items-center justify-center flex-shrink-0">4</span>
-                                    <span>Jika masih seri, panel juri bermesyuarat secara rasmi berdasarkan rekod penilaian dan persembahan. Alasan keputusan direkodkan oleh urus setia.</span>
-                                </div>
-                            </div>
-                            <p class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl">
-                                <strong>Pengesahan penting:</strong> Kaedah penggabungan markah, pemberat setiap juri dan pemecah seri mesti dipersetujui serta dimaklumkan sebelum pertandingan. Kaedah tidak boleh diubah selepas markah diketahui.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 10. INTERACTIVE SENARAI SEMAK JURI PADA HARI PERTANDINGAN -->
-                <div id="sec-g10" class="bg-stage-900/95 gold-border-glow rounded-2xl overflow-hidden scroll-mt-24">
-                    <div class="px-5 py-4 bg-gradient-to-r from-gold-500/15 via-transparent to-transparent border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="flex items-center gap-3">
-                            <span class="w-8 h-8 rounded-xl bg-gold-500 text-stage-950 font-display font-extrabold text-sm flex items-center justify-center">10</span>
-                            <div>
-                                <h3 class="font-display text-lg font-bold uppercase tracking-wide text-gold-300">Senarai Semak Juri Pada Hari Pertandingan</h3>
-                                <p class="text-xs text-slate-400">Tandakan kesemua 6 pengesahan persediaan juri sebelum memulakan pemarkahan.</p>
-                            </div>
-                        </div>
-                        <span id="guide-checklist-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-stage-800 text-slate-300 border border-slate-700 self-start sm:self-center">
-                            0 / 6 Ditanda
-                        </span>
-                    </div>
-
-                    <div class="p-5 space-y-2.5" id="pre-judge-checklist-container">
-                        <!-- Rendered via JS -->
-                    </div>
-
-                    <div class="px-5 pb-5 pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <p class="text-xs text-slate-400">Selesai menyemak panduan? Terus ke borang pemarkahan rasmi.</p>
-                        <button onclick="switchTab('judge')" class="w-full sm:w-auto btn-gold px-7 py-3.5 rounded-xl text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
-                            <span>Mula Menjuri Sekarang →</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 11 & 12: PENGESAHAN & PENUTUP -->
-                <div id="sec-g11" class="bg-stage-900/95 border border-slate-800 rounded-2xl p-5 sm:p-6 scroll-mt-24">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                        <div class="lg:col-span-7 space-y-2">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">11. Pengesahan Panel Juri</span>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                “Saya mengesahkan bahawa saya telah membaca dan memahami <strong>Panduan Profesional Panel Juri KMP NEW VOICE Vol. 1</strong> serta bersetuju menjalankan tugas penjurian secara adil, bebas, beretika dan profesional.”
-                            </p>
-                            <div class="pt-2">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">12. Penutup</span>
-                                <p class="text-xs text-slate-400 leading-relaxed mt-0.5">
-                                    Panel juri memainkan peranan penting dalam mengenal pasti bakat baharu yang akan menjadi sebahagian daripada perjalanan KMP. Keputusan hendaklah dibuat dengan integriti, ketelitian dan rasa tanggungjawab terhadap peluang serta masa depan setiap peserta.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5 bg-stage-950 border border-gold-500/30 rounded-2xl p-5 text-center">
-                            <p class="font-display text-xl font-bold uppercase tracking-wider gold-text">KMP NEW VOICE VOL. 1</p>
-                            <p class="text-xs font-semibold tracking-widest uppercase text-silver-text mt-1">Discovering Talent. Creating Stars.</p>
-                            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
-                                Panel Juri Rasmi: <strong class="text-slate-200">Jumpbull Morcdoc</strong> • <strong class="text-slate-200">Jeffry Tegong</strong> • <strong class="text-slate-200">Jonez Mackean</strong>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =============================================================== -->
-        <!-- TAB 2: DASHBOARD JURI                                           -->
-        <!-- =============================================================== -->
-        <section id="section-judge" class="hidden no-print">
-
-            <!-- Judge Login Card (No default password hint shown) -->
-            <div id="judge-login-card" class="max-w-md mx-auto mt-6 sm:mt-10 bg-stage-900/95 gold-border-glow rounded-3xl p-6 sm:p-8 backdrop-blur-md">
-                <div class="text-center mb-6">
-                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-gold-500/20 to-crimson-600/20 border border-gold-500/40 flex items-center justify-center text-gold-400">
-                        <i data-lucide="lock" class="w-8 h-8"></i>
-                    </div>
-                    <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Log Masuk Dashboard Juri</h2>
-                    <p class="text-slate-400 text-sm mt-1">Masukkan kata laluan panel juri untuk mula mengisi borang pemarkahan.</p>
-                </div>
-
-                <form onsubmit="loginJudge(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Kata Laluan Juri</label>
-                        <div class="relative">
-                            <input type="password" id="judge-pass-input" required placeholder="Masukkan kata laluan..."
-                                class="w-full px-4 py-3.5 rounded-xl bg-stage-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 text-base">
-                            <button type="button" onclick="togglePassword('judge-pass-input')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-gold-400">
-                                <i data-lucide="eye" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                        <p id="judge-login-err" class="text-crimson-500 text-xs mt-1.5 hidden font-medium">Kata laluan tidak sah. Sila cuba lagi.</p>
-                    </div>
-                    <button type="submit" class="w-full btn-gold py-3.5 rounded-xl text-sm uppercase tracking-wider flex items-center justify-center gap-2">
-                        <span>Buka Borang Penjurian</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </form>
-            </div>
+        <section id="section-judge" class="no-print">
 
             <!-- Judge Active Scoring Workspace -->
-            <div id="judge-workspace" class="hidden space-y-6">
+            <div id="judge-workspace" class="space-y-6">
 
-                <!-- Top Bar: Judge Dropdown, Contestant Dropdown, Progress -->
+                <!-- Top Bar: Judge Dropdown, Contestant Dropdown, Guide Shortcut -->
                 <div class="bg-stage-900/95 gold-border-glow rounded-2xl p-4 sm:p-6">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
                         <!-- Judge Dropdown -->
@@ -1000,11 +375,11 @@
                             </select>
                         </div>
 
-                        <!-- Logout Button -->
+                        <!-- Quick Guide Reference Button -->
                         <div class="lg:col-span-2">
-                            <button onclick="logout('judge')" class="w-full px-4 py-3.5 rounded-xl bg-stage-800 hover:bg-crimson-600/20 text-slate-300 hover:text-crimson-500 border border-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
-                                <i data-lucide="log-out" class="w-4 h-4"></i>
-                                <span>Log Keluar</span>
+                            <button type="button" onclick="switchTab('guide')" class="w-full px-4 py-3.5 rounded-xl bg-stage-800 hover:bg-stage-700 text-gold-300 border border-gold-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                                <span>Panduan</span>
                             </button>
                         </div>
                     </div>
@@ -1138,7 +513,7 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- TAB 3: DASHBOARD KETUA JURI                                     -->
+        <!-- TAB 2: DASHBOARD KETUA JURI (PASSWORD PROTECTED)                -->
         <!-- =============================================================== -->
         <section id="section-chief" class="hidden">
 
@@ -1354,6 +729,399 @@
             </div>
         </section>
 
+        <!-- =============================================================== -->
+        <!-- TAB 3: PANDUAN PENJURIAN (OPEN ACCESS REFERENCE)                -->
+        <!-- =============================================================== -->
+        <section id="section-guide" class="hidden space-y-6 no-print">
+
+            <!-- Official Event Banner & Motto -->
+            <div class="bg-stage-900/95 gold-border-glow rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gold-500/20 text-gold-300 border border-gold-500/40">
+                                KMP NEW VOICE VOL. 1
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-crimson-600/20 text-crimson-500 border border-crimson-600/40">
+                                Separuh Akhir
+                            </span>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-wide text-white">
+                            PANDUAN PROFESIONAL <span class="gold-text">PANEL JURI</span>
+                        </h2>
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-slate-300 pt-1">
+                            <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4 text-gold-400"></i> 09 Januari 2027</span>
+                            <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-crimson-500"></i> Humah Nibong, Samarahan</span>
+                            <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-gold-400"></i> Masa: 7:30 malam</span>
+                        </div>
+                        <p class="text-sm sm:text-base italic font-semibold text-gold-300 pt-2">
+                            “We Don’t Just Judge Voices. We Discover New Stars.”
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 flex-shrink-0">
+                        <button type="button" onclick="switchTab('judge')" class="btn-gold px-6 py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                            <span>Mula Menjuri Sekarang</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="toggleAllGuideSections(true)" class="flex-1 px-3 py-2 rounded-xl bg-stage-800 hover:bg-stage-700 text-xs font-bold text-slate-200 border border-slate-700 transition">
+                                Buka Semua
+                            </button>
+                            <button type="button" onclick="toggleAllGuideSections(false)" class="flex-1 px-3 py-2 rounded-xl bg-stage-800 hover:bg-stage-700 text-xs font-bold text-slate-200 border border-slate-700 transition">
+                                Tutup Semua
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Section Jump Links -->
+                <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-1.5">
+                    <a href="#sec-g1" onclick="openGuideSection('g1')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">1. Tujuan</a>
+                    <a href="#sec-g2" onclick="openGuideSection('g2')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">2. Sistem Markah</a>
+                    <a href="#sec-g3" onclick="openGuideSection('g3')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">3. Enam Kriteria</a>
+                    <a href="#sec-g4" onclick="openGuideSection('g4')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">4. Ringkasan Borang</a>
+                    <a href="#sec-g5" onclick="openGuideSection('g5')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">5. Skala Pemarkahan</a>
+                    <a href="#sec-g6" onclick="openGuideSection('g6')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">6. Prinsip Keadilan</a>
+                    <a href="#sec-g7" onclick="openGuideSection('g7')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">7. Etika Juri</a>
+                    <a href="#sec-g8" onclick="openGuideSection('g8')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">8. Prosedur Top 8</a>
+                    <a href="#sec-g9" onclick="openGuideSection('g9')" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">9. Pemecah Seri</a>
+                    <a href="#sec-g10" class="px-2.5 py-1 rounded-lg bg-stage-950 hover:bg-gold-500/20 text-[11px] font-semibold text-slate-300 hover:text-gold-300 border border-slate-800 transition">10–12. Senarai Semak</a>
+                </div>
+            </div>
+
+            <!-- Accordion Sections 1 to 9 -->
+            <div class="space-y-4">
+
+                <!-- 1. TUJUAN DAN SKOP PANDUAN -->
+                <div id="sec-g1" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g1')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">1. Tujuan dan Skop Panduan</span>
+                        <i id="icon-g1" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform rotate-180"></i>
+                    </button>
+                    <div id="body-g1" class="px-5 pb-5 text-sm text-slate-300 space-y-3 border-t border-slate-800/70 pt-4 leading-relaxed">
+                        <p>Panduan ini menjadi rujukan bersama panel juri <strong>KMP NEW VOICE Vol. 1</strong> untuk mentafsir kriteria penilaian secara konsisten, profesional dan adil semasa separuh akhir. Dokumen ini menghuraikan enam kriteria dalam borang penjurian, skala pemberian markah, etika juri dan prosedur pemilihan lapan peserta ke peringkat akhir.</p>
+                        <p>Matlamat pertandingan ialah mengenal pasti bakat baharu yang mempunyai identiti vokal, asas nyanyian yang baik dan potensi untuk dibimbing sebagai artis rakaman KMP. Penilaian hendaklah berdasarkan persembahan pada hari pertandingan, bukan populariti, hubungan peribadi atau pencapaian lampau yang tidak berkaitan.</p>
+                    </div>
+                </div>
+
+                <!-- 2. SISTEM PEMARKAHAN MENGIKUT PERINGKAT -->
+                <div id="sec-g2" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g2')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">2. Sistem Pemarkahan Mengikut Peringkat</span>
+                        <i id="icon-g2" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform rotate-180"></i>
+                    </button>
+                    <div id="body-g2" class="px-5 pb-5 text-sm text-slate-300 space-y-4 border-t border-slate-800/70 pt-4">
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-stage-950 text-gold-300 uppercase text-xs">
+                                    <tr>
+                                        <th class="p-3">Peringkat</th>
+                                        <th class="p-3 text-center">Vokal</th>
+                                        <th class="p-3 text-center">Persembahan</th>
+                                        <th class="p-3 text-center">Jumlah</th>
+                                        <th class="p-3">Fokus Penilaian</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800">
+                                    <tr class="bg-gold-500/10">
+                                        <td class="p-3 font-bold text-white">Separuh Akhir (Aktif)</td>
+                                        <td class="p-3 text-center font-bold text-gold-400">80 (80%)</td>
+                                        <td class="p-3 text-center font-bold text-crimson-500">20 (20%)</td>
+                                        <td class="p-3 text-center font-extrabold text-white">100</td>
+                                        <td class="p-3 text-slate-200">Kualiti, identiti dan potensi vokal.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-slate-300">Peringkat Akhir</td>
+                                        <td class="p-3 text-center">60 (60%)</td>
+                                        <td class="p-3 text-center">40 (40%)</td>
+                                        <td class="p-3 text-center font-bold">100</td>
+                                        <td class="p-3 text-slate-400">Penilaian lebih menyeluruh sebagai bakal artis dan penghibur.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                            <strong>PENTING:</strong> Panduan terperinci dan borang dalam sistem ini adalah untuk <strong>SEPARUH AKHIR</strong>. Peringkat akhir menggunakan pemberatan 60% vokal dan 40% persembahan menerusi borang berasingan sebelum pertandingan akhir.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HURAIAN ENAM KRITERIA PENILAIAN SEPARUH AKHIR -->
+                <div id="sec-g3" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g3')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">3. Huraian Enam Kriteria Penilaian Separuh Akhir (100 Markah)</span>
+                        <i id="icon-g3" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform rotate-180"></i>
+                    </button>
+                    <div id="body-g3" class="px-5 pb-5 text-sm text-slate-300 space-y-4 border-t border-slate-800/70 pt-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- A1 -->
+                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-gold-400">A1. KEUNIKAN TONE VOKAL</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-gold-500/20 text-gold-300 text-xs font-extrabold">30 MARKAH</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Tone vokal ialah warna, karakter dan identiti bunyi semula jadi suara yang sedap didengar dan berpotensi menjadi identiti seorang penyanyi.</p>
+                                <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
+                                    <li>Keunikan warna suara: karakter yang dapat dibezakan daripada peserta lain.</li>
+                                    <li>Kualiti tone: bunyi seimbang, tidak dipaksa dan sesuai dengan kemampuan semula jadi.</li>
+                                    <li>Identiti vokal: karakter bunyi konsisten dan mudah dikenali.</li>
+                                    <li>Resonans dan karakter: suara mempunyai kejelasan, isi dan pancaran bunyi sesuai.</li>
+                                </ul>
+                                <p class="text-[11px] bg-gold-500/10 border border-gold-500/25 rounded-lg p-2.5 text-gold-200">
+                                    <strong>Panduan Juri:</strong> Keunikan bukan bermaksud suara mesti kuat atau tinggi. Suara lembut, tebal, serak semula jadi atau warna etnik juga unik. Jangan nilai berdasarkan persamaan suara dengan artis terkenal.
+                                </p>
+                            </div>
+
+                            <!-- A2 -->
+                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-gold-400">A2. PITCHING</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-gold-500/20 text-gold-300 text-xs font-extrabold">20 MARKAH</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Ketepatan peserta menghasilkan nota mengikut melodi dan nada lagu serta mengekalkannya dengan stabil.</p>
+                                <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
+                                    <li>Ketepatan nota tinggi, sederhana dan rendah.</li>
+                                    <li>Kestabilan nota panjang serta nota yang ditahan.</li>
+                                    <li>Ketepatan memasuki nota selepas jeda muzik atau perubahan melodi.</li>
+                                    <li>Kawalan ketika bergerak antara nota dan bahagian kemuncak (elak <em>flat</em> atau <em>sharp</em>).</li>
+                                </ul>
+                                <p class="text-[11px] bg-gold-500/10 border border-gold-500/25 rounded-lg p-2.5 text-gold-200">
+                                    <strong>Panduan Juri:</strong> Nota tinggi bukan bukti pitching yang baik jika tidak tepat. Nilai ketepatan keseluruhan lagu, bukan satu nota yang menonjol sahaja.
+                                </p>
+                            </div>
+
+                            <!-- A3 -->
+                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-gold-400">A3. KAWALAN / KETEPATAN TEMPO</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-gold-500/20 text-gold-300 text-xs font-extrabold">15 MARKAH</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Kebolehan mengekalkan rentak dan menyelaraskan frasa nyanyian dengan kelajuan muzik iringan.</p>
+                                <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
+                                    <li>Masuk pada bahagian lagu dengan tepat; tidak kerap mendahului atau tertinggal iringan.</li>
+                                    <li>Mengekalkan rentak yang konsisten sepanjang lagu.</li>
+                                    <li>Mengawal panjang-pendek frasa dan mengurus pernafasan tanpa menjejaskan kesinambungan frasa.</li>
+                                </ul>
+                                <p class="text-[11px] bg-gold-500/10 border border-gold-500/25 rounded-lg p-2.5 text-gold-200">
+                                    <strong>Panduan Juri:</strong> Nilai mengikut tempo lagu atau susunan muzik yang digunakan. Lagu perlahan dan rancak mempunyai cabaran tersendiri.
+                                </p>
+                            </div>
+
+                            <!-- A4 -->
+                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-gold-400">A4. KEJELASAN SEBUTAN</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-gold-500/20 text-gold-300 text-xs font-extrabold">15 MARKAH</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Kebolehan menyampaikan lirik dengan jelas, tepat dan menghormati ciri bahasa/dialek karya.</p>
+                                <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
+                                    <li>Perkataan dan suku kata jelas, tidak ditelan atau dikaburkan.</li>
+                                    <li>Lirik disampaikan tepat tanpa mengubah maksud asal.</li>
+                                    <li>Bunyi vokal dan konsonan dikawal termasuk pada nota tinggi atau panjang.</li>
+                                </ul>
+                                <p class="text-[11px] bg-gold-500/10 border border-gold-500/25 rounded-lg p-2.5 text-gold-200">
+                                    <strong>Panduan Juri:</strong> Bagi lagu Iban atau Bidayuh, hormati sebutan bahasa dan variasi dialek yang sah sebagai identiti karya.
+                                </p>
+                            </div>
+
+                            <!-- B1 -->
+                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-crimson-500">B1. GAYA PERSEMBAHAN</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-crimson-600/20 text-crimson-500 text-xs font-extrabold">10 MARKAH</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Penyampaian lagu melalui penghayatan, ekspresi wajah, gerak tubuh dan komunikasi pentas.</p>
+                                <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
+                                    <li>Ekspresi wajah dan emosi bersesuaian dengan cerita dan maksud lagu.</li>
+                                    <li>Bahasa tubuh natural, penggunaan ruang pentas dan keaslian gaya tanpa gerakan dibuat-buat.</li>
+                                </ul>
+                                <p class="text-[11px] bg-crimson-600/10 border border-crimson-600/25 rounded-lg p-2.5 text-slate-200">
+                                    <strong>Panduan Juri:</strong> Banyak bergerak atau menari tidak semestinya lebih baik. Penyampaian tenang, fokus dan menyentuh emosi juga boleh mendapat markah tinggi.
+                                </p>
+                            </div>
+
+                            <!-- B2 -->
+                            <div class="bg-stage-950/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-crimson-500">B2. PENAMPILAN DIRI / KEYAKINAN DIRI</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-crimson-600/20 text-crimson-500 text-xs font-extrabold">10 MARKAH</span>
+                                </div>
+                                <p class="text-xs text-slate-300">Cara membawa diri di pentas, kesediaan, postur serta keupayaan mengawal diri ketika membuat persembahan.</p>
+                                <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
+                                    <li>Masuk ke pentas dengan bersedia, postur sesuai dan yakin berhadapan penonton/juri.</li>
+                                    <li>Kebolehan meneruskan persembahan dengan tenang selepas kesilapan kecil.</li>
+                                </ul>
+                                <p class="text-[11px] bg-crimson-600/10 border border-crimson-600/25 rounded-lg p-2.5 text-slate-200">
+                                    <strong>Panduan Juri:</strong> Ini bukan pertandingan kecantikan, fesyen atau kemampuan kewangan. Jangan beri kelebihan berdasarkan rupa paras, jenama pakaian atau harga kostum.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. RINGKASAN BORANG PEMARKAHAN -->
+                <div id="sec-g4" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g4')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">4. Ringkasan Borang Pemarkahan Separuh Akhir</span>
+                        <i id="icon-g4" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="body-g4" class="hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-800/70 pt-4">
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-stage-950 text-gold-300 uppercase text-xs">
+                                    <tr>
+                                        <th class="p-3">Bahagian</th>
+                                        <th class="p-3">Kriteria Penilaian</th>
+                                        <th class="p-3 text-right">Markah Penuh</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800">
+                                    <tr><td class="p-3 font-bold text-gold-400" rowspan="4">A — Vokal (80%)</td><td class="p-3">A1. Keunikan Tone Vokal</td><td class="p-3 text-right font-bold">30</td></tr>
+                                    <tr><td class="p-3">A2. Pitching</td><td class="p-3 text-right font-bold">20</td></tr>
+                                    <tr><td class="p-3">A3. Kawalan / Ketepatan Tempo</td><td class="p-3 text-right font-bold">15</td></tr>
+                                    <tr><td class="p-3">A4. Kejelasan Sebutan</td><td class="p-3 text-right font-bold">15</td></tr>
+                                    <tr><td class="p-3 font-bold text-crimson-500" rowspan="2">B — Persembahan (20%)</td><td class="p-3">B1. Gaya Persembahan</td><td class="p-3 text-right font-bold">10</td></tr>
+                                    <tr><td class="p-3">B2. Penampilan Diri / Keyakinan Diri</td><td class="p-3 text-right font-bold">10</td></tr>
+                                    <tr class="bg-gold-500/15 font-extrabold text-white"><td class="p-3" colspan="2">JUMLAH KESELURUHAN</td><td class="p-3 text-right text-gold-400 text-base">100</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. PANDUAN PEMBERIAN MARKAH -->
+                <div id="sec-g5" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g5')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">5. Panduan Skala Pemberian Markah</span>
+                        <i id="icon-g5" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform rotate-180"></i>
+                    </button>
+                    <div id="body-g5" class="px-5 pb-5 text-sm text-slate-300 space-y-3 border-t border-slate-800/70 pt-4">
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-stage-950 text-gold-300 uppercase text-xs">
+                                    <tr>
+                                        <th class="p-3">Tahap</th>
+                                        <th class="p-3">Julat Markah</th>
+                                        <th class="p-3">Tafsiran Penilaian</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800">
+                                    <tr><td class="p-3 font-bold text-emerald-400">Cemerlang</td><td class="p-3 font-bold">90–100%</td><td class="p-3">Sangat kuat; hampir tiada kelemahan ketara.</td></tr>
+                                    <tr><td class="p-3 font-bold text-green-400">Sangat Baik</td><td class="p-3 font-bold">80–89%</td><td class="p-3">Kualiti tinggi; hanya kelemahan kecil.</td></tr>
+                                    <tr><td class="p-3 font-bold text-gold-400">Baik</td><td class="p-3 font-bold">70–79%</td><td class="p-3">Memenuhi kriteria dengan baik; masih ada ruang penambahbaikan.</td></tr>
+                                    <tr><td class="p-3 font-bold text-amber-300">Sederhana</td><td class="p-3 font-bold">60–69%</td><td class="p-3">Asas kriteria wujud tetapi beberapa kelemahan jelas.</td></tr>
+                                    <tr><td class="p-3 font-bold text-orange-400">Lemah</td><td class="p-3 font-bold">50–59%</td><td class="p-3">Kelemahan ketara dan pencapaian tidak konsisten.</td></tr>
+                                    <tr><td class="p-3 font-bold text-crimson-500">Sangat Lemah</td><td class="p-3 font-bold">Bawah 50%</td><td class="p-3">Sebahagian besar aspek kriteria belum dicapai.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            <strong>Contoh bagi Keunikan Tone Vokal (30 markah):</strong> Cemerlang 27–30 • Sangat baik 24–26 • Baik 21–23 • Sederhana 18–20 • Lemah 15–17 • Sangat lemah 0–14.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 6. PRINSIP KEADILAN -->
+                <div id="sec-g6" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g6')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">6. Prinsip Keadilan dan Mengelakkan Pertindihan Markah</span>
+                        <i id="icon-g6" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="body-g6" class="hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-800/70 pt-4">
+                        <ul class="list-disc pl-5 space-y-2 leading-relaxed">
+                            <li>Nilai setiap kriteria secara berasingan. Kesilapan pitching tidak secara automatik menurunkan markah tone vokal, tempo dan sebutan kecuali benar-benar menjejaskan aspek tersebut.</li>
+                            <li>Jangan menghukum kelemahan yang sama berulang kali tanpa sebab (contoh: kegugupan dinilai di bawah keyakinan; kesan terhadap pitching hanya ditolak jika nota benar-benar tersasar).</li>
+                            <li>Bezakan kekuatan suara dengan kekuatan teknik. Suara menarik tidak semestinya mempunyai pitching tepat.</li>
+                            <li>Nilai keseluruhan lagu dari mula hingga tamat, bukan satu kesilapan kecil atau satu nota tinggi sahaja.</li>
+                            <li>Gunakan standard yang sama kepada semua peserta tanpa mengira susunan persembahan atau latar belakang.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 7. ETIKA DAN TANGGUNGJAWAB PANEL JURI -->
+                <div id="sec-g7" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g7')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">7. Etika dan Tanggungjawab Panel Juri</span>
+                        <i id="icon-g7" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="body-g7" class="hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-800/70 pt-4">
+                        <ul class="list-disc pl-5 space-y-2 leading-relaxed">
+                            <li>Bersikap bebas dan berkecuali; maklumkan urus setia jika wujud konflik kepentingan keluarga, kewangan atau profesional.</li>
+                            <li>Menjaga kerahsiaan markah, perbincangan panel dan keputusan sementara sehingga pengumuman rasmi.</li>
+                            <li>Tidak menerima tekanan atau campur tangan daripada peserta, keluarga, penonton, penaja atau pihak lain.</li>
+                            <li>Tidak membuat komen yang menghina, memperlekeh atau memalukan peserta; maklum balas hendaklah profesional dan membina.</li>
+                            <li>Tidak menyelaraskan markah dengan juri lain sebelum markah individu dimuktamadkan, kecuali prosedur rasmi yang dipimpin ketua juri.</li>
+                            <li>Menyemak jumlah markah sebelum menghantar dan mematuhi peraturan pertandingan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 8. PROSEDUR PEMILIHAN TOP 8 KE PERINGKAT AKHIR -->
+                <div id="sec-g8" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g8')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">8. Prosedur Pemilihan Top 8 ke Peringkat Akhir</span>
+                        <i id="icon-g8" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="body-g8" class="hidden px-5 pb-5 text-sm text-slate-300 border-t border-slate-800/70 pt-4">
+                        <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+                            <li>Lapan (8) peserta dengan jumlah markah gabungan tertinggi dalam separuh akhir dipilih sebagai finalist <strong>KMP NEW VOICE Vol. 1</strong>.</li>
+                            <li>Setiap juri menilai peserta secara individu menggunakan borang rasmi yang sama (80% vokal + 20% persembahan) dengan pemberat yang sama bagi ketiga-tiga juri.</li>
+                            <li>Markah semua juri digabungkan secara automatik dalam <strong>Dashboard Ketua Juri</strong> dan disusun daripada tertinggi kepada terendah.</li>
+                            <li>Lapan peserta teratas dikenal pasti sebagai <strong>Top 8</strong>. Ketua juri dan urus setia menyemak serta mengesahkan keputusan sebelum pengumuman rasmi.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- 9. KAEDAH PEMECAH SERI RASMI -->
+                <div id="sec-g9" class="bg-stage-900/95 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleGuideCard('g9')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-stage-800/50 transition">
+                        <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-gold-400">9. Kaedah Pemecah Seri Rasmi (Automatik dalam Sistem)</span>
+                        <i id="icon-g9" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform rotate-180"></i>
+                    </button>
+                    <div id="body-g9" class="px-5 pb-5 text-sm text-slate-300 space-y-3 border-t border-slate-800/70 pt-4">
+                        <p>Jika terdapat seri pada kedudukan kelapan (Top 8), sistem dan panel juri menggunakan turutan keutamaan berikut:</p>
+                        <ol class="list-decimal pl-5 space-y-1.5 font-medium text-slate-200">
+                            <li>Markah gabungan <strong>Bahagian A — Vokal (80 markah / 240 gabungan)</strong> yang lebih tinggi.</li>
+                            <li>Jika masih seri, markah <strong>A1 — Keunikan Tone Vokal (30 markah / 90 gabungan)</strong> yang lebih tinggi.</li>
+                            <li>Jika masih seri, markah <strong>A2 — Pitching (20 markah / 60 gabungan)</strong> yang lebih tinggi.</li>
+                            <li>Jika masih seri, panel juri bermesyuarat secara rasmi berdasarkan rekod penilaian dan persembahan untuk keputusan muktamad.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- 10 - 12. SENARAI SEMAK HARI PERTANDINGAN & PENGESAHAN -->
+                <div id="sec-g10" class="bg-stage-900/95 gold-border-glow rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <div>
+                            <h3 class="font-display text-lg font-bold uppercase tracking-wide gold-text">10. Senarai Semak Juri Pada Hari Pertandingan</h3>
+                            <p class="text-xs text-slate-400">Tandakan pengesahan kendiri sebelum memulakan penjurian separuh akhir.</p>
+                        </div>
+                        <span id="guide-checklist-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-stage-800 text-slate-300 border border-slate-700 self-start sm:self-center">0 / 6 Ditanda</span>
+                    </div>
+
+                    <div id="pre-judge-checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                        <div class="lg:col-span-7 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+                            <p class="font-bold text-white uppercase">11 & 12. Pengesahan Integriti Panel Juri</p>
+                            <p>“Saya mengesahkan bahawa saya telah membaca dan memahami Panduan Profesional Panel Juri KMP NEW VOICE Vol. 1 serta bersetuju menjalankan tugas penjurian secara adil, bebas, beretika dan profesional.”</p>
+                        </div>
+                        <div class="lg:col-span-5 bg-stage-950 border border-gold-500/30 rounded-2xl p-5 text-center">
+                            <p class="font-display text-xl font-bold uppercase tracking-wider gold-text">KMP NEW VOICE VOL. 1</p>
+                            <p class="text-xs font-semibold tracking-widest uppercase text-silver-text mt-1">Discovering Talent. Creating Stars.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+                                Panel Juri Rasmi: <strong class="text-slate-200">Jumpbull Morcdoc</strong> • <strong class="text-slate-200">Jeffry Tegong</strong> • <strong class="text-slate-200">Jonez Mackean</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <script>
@@ -1361,7 +1129,7 @@
         // 1. MASTER CONFIGURATION: CONTESTANTS, JUDGES, RUBRIC, PRE-CHECKLIST
         // =========================================================================
         const CONTESTANTS = [
-            { id: 1, name: "Gillivarry" },
+           { id: 1, name: "Gillivarry" },
             { id: 2, name: "Darielly" },
             { id: 3, name: "Sheba Dilla" },
             { id: 4, name: "Priscilla Maria" },
@@ -1459,7 +1227,6 @@
         // =========================================================================
         let config = {
             dbUrl: "",
-            judgePass: "juri2026",
             chiefPass: "ketua2026"
         };
 
@@ -1734,7 +1501,6 @@
         // =========================================================================
         function openSettingsModal() {
             document.getElementById("db-url-input").value = config.dbUrl || "";
-            document.getElementById("setting-judge-pass").value = config.judgePass || "juri2026";
             document.getElementById("setting-chief-pass").value = config.chiefPass || "ketua2026";
             document.getElementById("db-test-status").textContent = config.dbUrl
                 ? "Status: URL Pangkalan Data Dikonfigurasi"
@@ -1789,11 +1555,11 @@
                     showToast("Sambungan ke Realtime Database berjaya!", "success");
                 } else {
                     statusEl.className = "text-xs font-bold text-crimson-500";
-                    statusEl.textContent = `❌ Ralat HTTP ${res.status} — Pastikan Firebase Rules dalam Test Mode.`;
+                    statusEl.textContent = `❌ Pelayan membalas status ${res.status}. Pastikan mod Test Mode diaktifkan.`;
                 }
             } catch (err) {
                 statusEl.className = "text-xs font-bold text-crimson-500";
-                statusEl.textContent = "❌ Gagal menyambung. Semak URL dan sambungan internet.";
+                statusEl.textContent = "❌ Gagal menyambung. Semak URL atau sambungan internet anda.";
             }
         }
 
@@ -1805,18 +1571,16 @@
             try {
                 document.execCommand("copy");
                 showToast("Pautan kongsi pantas berjaya disalin!", "success");
-            } catch (err) {
-                showToast("Sila salin pautan secara manual dari kotak tersebut.", "info");
+            } catch (e) {
+                showToast("Sila salin pautan secara manual.", "info");
             }
         }
 
         function saveDatabaseSettings() {
             const newUrl = sanitizeDbUrl(document.getElementById("db-url-input").value);
-            const newJudgePass = document.getElementById("setting-judge-pass").value.trim() || "juri2026";
             const newChiefPass = document.getElementById("setting-chief-pass").value.trim() || "ketua2026";
 
             config.dbUrl = newUrl;
-            config.judgePass = newJudgePass;
             config.chiefPass = newChiefPass;
 
             saveConfigToStorage();
@@ -1826,18 +1590,18 @@
         }
 
         // =========================================================================
-        // 7. TABS & PASSWORD AUTHENTICATION
+        // 7. TABS & CHIEF JUDGE PASSWORD AUTHENTICATION
         // =========================================================================
         function switchTab(tab) {
             const sections = {
-                guide: document.getElementById("section-guide"),
                 judge: document.getElementById("section-judge"),
-                chief: document.getElementById("section-chief")
+                chief: document.getElementById("section-chief"),
+                guide: document.getElementById("section-guide")
             };
             const buttons = {
-                guide: document.getElementById("tab-guide-btn"),
                 judge: document.getElementById("tab-judge-btn"),
-                chief: document.getElementById("tab-chief-btn")
+                chief: document.getElementById("tab-chief-btn"),
+                guide: document.getElementById("tab-guide-btn")
             };
 
             const activeCls = "flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-gold-500 text-stage-950 shadow-lg shadow-gold-500/20";
@@ -1853,27 +1617,12 @@
                 }
             });
 
-            if (tab === "judge") refreshJudgeDashboard();
-            if (tab === "chief") refreshChiefDashboard();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function loginJudge(e) {
-            e.preventDefault();
-            const input = document.getElementById("judge-pass-input");
-            const err = document.getElementById("judge-login-err");
-            if (input.value.trim() === config.judgePass) {
-                err.classList.add("hidden");
-                input.value = "";
-                document.getElementById("judge-login-card").classList.add("hidden");
-                document.getElementById("judge-workspace").classList.remove("hidden");
+            if (tab === "judge") {
                 loadDraftForCurrentSelection();
                 refreshJudgeDashboard();
-                showToast("Log masuk Dashboard Juri berjaya.", "success");
-            } else {
-                err.classList.remove("hidden");
-                showToast("Kata laluan juri salah.", "error");
             }
+            if (tab === "chief") refreshChiefDashboard();
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function loginChief(e) {
@@ -1894,14 +1643,11 @@
         }
 
         function logout(role) {
-            if (role === "judge") {
-                document.getElementById("judge-workspace").classList.add("hidden");
-                document.getElementById("judge-login-card").classList.remove("hidden");
-            } else {
+            if (role === "chief") {
                 document.getElementById("chief-workspace").classList.add("hidden");
                 document.getElementById("chief-login-card").classList.remove("hidden");
+                showToast("Anda telah log keluar dari Dashboard Ketua Juri.", "info");
             }
-            showToast("Anda telah log keluar.", "info");
         }
 
         function togglePassword(id) {
